@@ -37,6 +37,7 @@ function toggleDarkMode() {
           <div v-if="authStore.userRole !== 'CUSTOMER'" class="flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50 px-3 py-1.5 dark:border-gray-800 dark:bg-gray-900">
             <i class="pi pi-building text-xs text-gray-400"></i>
             <select :value="branchStore.activeBranchId" class="border-none bg-transparent text-xs font-medium text-gray-700 focus:outline-none dark:text-gray-300" @change="branchStore.setActiveBranch(($event.target as HTMLSelectElement).value)">
+              <option v-if="authStore.hasRole('OWNER')" value="ALL">📊 All Branches</option>
               <option v-for="branch in branchStore.branches" :key="branch.branch_id" :value="branch.branch_id">{{ branch.branch_name }}</option>
             </select>
           </div>

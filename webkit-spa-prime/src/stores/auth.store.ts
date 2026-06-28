@@ -89,6 +89,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     // Mock mode: simulate login without backend
     const mockUsers: Record<string, { name: string; email: string; branch_id: string }> = {
+      OWNER: { name: 'Karl Owner', email: 'owner@demo.com', branch_id: 'ALL' },
       APPRAISER: { name: 'Ricardo Demo', email: 'appraiser@demo.com', branch_id: 'mock-branch-1' },
       TELLER: { name: 'Maria Demo', email: 'teller@demo.com', branch_id: 'mock-branch-1' },
       BRANCH_MANAGER: { name: 'Elena Demo', email: 'branchmanager@demo.com', branch_id: 'mock-branch-1' },
@@ -180,9 +181,10 @@ export const useAuthStore = defineStore('auth', () => {
 
   function getPermissionsForRole(role: string): string[] {
     const rolePermissions: Record<string, string[]> = {
+      OWNER: ['customer.create', 'customer.read', 'customer.update', 'loan.create', 'loan.read', 'loan.update', 'payment.create', 'payment.read', 'notice.manage', 'auction.manage', 'compliance.read', 'compliance.manage', 'config.manage', 'audit.read', 'audit.export', 'inventory.read', 'inventory.manage', 'contract.read', 'contract.manage', 'branch.manage', 'employee.manage', 'employee.approve', 'analytics.read', 'reports.read'],
       APPRAISER: ['customer.read', 'loan.create', 'loan.read', 'inventory.read', 'contract.read'],
       TELLER: ['customer.create', 'customer.read', 'customer.update', 'loan.create', 'loan.read', 'loan.update', 'payment.create', 'payment.read', 'inventory.read', 'inventory.manage', 'contract.read', 'contract.manage'],
-      BRANCH_MANAGER: ['customer.create', 'customer.read', 'customer.update', 'loan.create', 'loan.read', 'loan.update', 'payment.create', 'payment.read', 'notice.manage', 'auction.manage', 'compliance.read', 'config.manage', 'audit.read', 'inventory.read', 'inventory.manage', 'contract.read', 'contract.manage', 'branch.manage'],
+      BRANCH_MANAGER: ['customer.create', 'customer.read', 'customer.update', 'loan.create', 'loan.read', 'loan.update', 'payment.create', 'payment.read', 'notice.manage', 'auction.manage', 'compliance.read', 'config.manage', 'audit.read', 'inventory.read', 'inventory.manage', 'contract.read', 'contract.manage', 'branch.manage', 'analytics.read', 'reports.read'],
       COMPLIANCE_OFFICER: ['customer.read', 'loan.read', 'payment.read', 'compliance.read', 'compliance.manage', 'audit.read', 'audit.export', 'contract.read'],
       SYSTEM_ADMIN: ['employee.manage', 'employee.approve', 'branch.manage', 'audit.read'],
       CUSTOMER: ['portal.pawn', 'portal.appointments', 'portal.contracts', 'portal.profile'],

@@ -64,8 +64,8 @@ const pendingKyc = computed(() => mockCustomers.filter((c) => !c.kyc_verified).l
       </div>
     </div>
 
-    <!-- Branch Manager Dashboard -->
-    <div v-if="authStore.hasRole('BRANCH_MANAGER')" data-testid="dashboard-branch-manager">
+    <!-- Branch Manager / Owner Dashboard -->
+    <div v-if="authStore.hasRole('BRANCH_MANAGER') || authStore.hasRole('OWNER')" data-testid="dashboard-branch-manager">
       <!-- Stats Row -->
       <div class="grid gap-4 md:grid-cols-4 mb-6">
         <div class="stat-card cursor-pointer hover:border-blue-200" @click="router.push('/loans?status=ACTIVE')">

@@ -26,16 +26,6 @@ const authStore = useAuthStore()
         </div>
       </button>
 
-      <button class="card group cursor-pointer text-left hover:border-emerald-200" @click="router.push('/portal/pawn-item')">
-        <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-xl group-hover:bg-emerald-100">📅</div>
-          <div>
-            <p class="font-semibold text-gray-900 dark:text-white">Book Appointment</p>
-            <p class="text-xs text-gray-500">Schedule branch visit</p>
-          </div>
-        </div>
-      </button>
-
       <button class="card group cursor-pointer text-left hover:border-purple-200" @click="router.push('/portal/profile')">
         <div class="flex items-center gap-4">
           <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-xl group-hover:bg-purple-100">📄</div>

@@ -24,17 +24,19 @@ const navItems: NavItem[] = [
   { label: 'My Profile', icon: 'pi pi-user', path: '/portal/profile', permission: 'portal.profile', section: 'main' },
   { label: 'My Pawn Tickets', icon: 'pi pi-wallet', path: '/portal/my-loans', permission: 'portal.contracts', section: 'main' },
   { label: 'Pawn an Item', icon: 'pi pi-diamond', path: '/portal/pawn-item', permission: 'portal.pawn', section: 'main' },
-  { label: 'Book Appointment', icon: 'pi pi-calendar', path: '/portal/pawn-item', permission: 'portal.appointments', section: 'main' },
+  { label: 'Book Appointment', icon: 'pi pi-calendar', path: '/portal/book-appointment', permission: 'portal.appointments', section: 'main' },
   // Staff-only
   { label: 'Dashboard', icon: 'pi pi-th-large', path: '/dashboard', permission: 'customer.read', section: 'main' },
   { label: 'Customers', icon: 'pi pi-users', path: '/customers', permission: 'customer.read', section: 'operations' },
   { label: 'Transactions', icon: 'pi pi-wallet', path: '/loans', permission: 'loan.read', section: 'operations' },
+  { label: 'Appraisal Review', icon: 'pi pi-search-plus', path: '/appraisals', permission: 'loan.create', section: 'operations' },
   { label: 'Payments', icon: 'pi pi-credit-card', path: '/payments', permission: 'payment.read', section: 'operations' },
   { label: 'Contracts', icon: 'pi pi-file-edit', path: '/contracts', permission: 'contract.read', section: 'operations' },
   { label: 'Inventory', icon: 'pi pi-box', path: '/inventory', permission: 'inventory.read', section: 'operations' },
   { label: 'Disbursements', icon: 'pi pi-send', path: '/disbursements', permission: 'payment.create', section: 'operations' },
   { label: 'Compliance', icon: 'pi pi-shield', path: '/compliance', permission: 'compliance.read', section: 'compliance' },
   { label: 'Credit Scoring', icon: 'pi pi-chart-line', path: '/credit-scoring', permission: 'compliance.read', section: 'compliance' },
+  { label: 'Analytics & Reports', icon: 'pi pi-chart-bar', path: '/analytics', permission: 'analytics.read', section: 'analytics' },
   { label: 'Bulk Operations', icon: 'pi pi-bolt', path: '/bulk-operations', permission: 'config.manage', section: 'admin' },
   { label: 'Configuration', icon: 'pi pi-sliders-h', path: '/configuration', permission: 'config.manage', section: 'admin' },
   { label: 'Branches', icon: 'pi pi-building', path: '/branches', permission: 'branch.manage', section: 'admin' },
@@ -63,6 +65,7 @@ const sectionLabels: Record<string, string> = {
   main: '',
   operations: 'Operations',
   compliance: 'Compliance',
+  analytics: 'Analytics',
   admin: 'Administration',
 }
 
@@ -84,7 +87,7 @@ function isActive(path: string): boolean {
       <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
         <span class="text-sm font-bold text-white">P</span>
       </div>
-      <span v-if="open" class="text-sm font-bold text-gray-900 dark:text-white">Pawnshop LMS</span>
+      <span v-if="open" class="text-sm font-bold text-gray-900 dark:text-white">PawnHub</span>
     </div>
 
     <!-- Navigation -->

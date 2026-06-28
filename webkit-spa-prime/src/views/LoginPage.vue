@@ -48,8 +48,8 @@ async function handleQuickLogin(user: QuickLoginUser) {
               <span class="text-2xl">💎</span>
             </div>
             <div>
-              <h1 class="text-2xl font-bold text-white">Pawnshop LMS</h1>
-              <p class="text-sm text-blue-200">Loan Monitoring System</p>
+              <h1 class="text-2xl font-bold text-white">PawnHub</h1>
+              <p class="text-sm text-blue-200">PawnHub</p>
             </div>
           </div>
         </div>
@@ -83,9 +83,9 @@ async function handleQuickLogin(user: QuickLoginUser) {
         <div class="lg:hidden mb-8 text-center">
           <div class="flex items-center justify-center gap-2 mb-2">
             <span class="text-3xl">💎</span>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Pawnshop LMS</h1>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">PawnHub</h1>
           </div>
-          <p class="text-sm text-gray-500">Loan Monitoring System</p>
+          <p class="text-sm text-gray-500">PawnHub</p>
         </div>
 
         <!-- Login Form -->

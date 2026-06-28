@@ -90,7 +90,7 @@ function handleSubmit() {
           <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600">
             <span class="text-sm font-bold text-white">P</span>
           </div>
-          <span class="font-bold text-gray-900 dark:text-white">Pawnshop LMS</span>
+          <span class="font-bold text-gray-900 dark:text-white">PawnHub</span>
         </div>
         <router-link to="/login" class="text-sm font-medium text-blue-600 hover:text-blue-700">Already have an account?</router-link>
       </div>

@@ -158,6 +158,150 @@
 ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 .dark ::-webkit-scrollbar-thumb { background: #4b5563; }
 
+/* ========================================
+   PRINT STYLES — PDF Output
+   ======================================== */
+@media print {
+  /* Hide navigation elements */
+  [data-testid="app-sidebar"],
+  header,
+  .no-print,
+  [data-testid="sidebar-toggle"],
+  [data-testid="logout-button"],
+  [data-testid="notifications-indicator"],
+  [data-testid="branch-selector"],
+  button,
+  select {
+    display: none !important;
+  }
+
+  /* Reset layout to full width */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .flex.h-screen {
+    display: block !important;
+  }
+
+  main {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4;
+    margin: 20mm 15mm 25mm 15mm;
+  }
+
+  /* Print header (injected via .print-header class) */
+  .print-header {
+    display: block !important;
+    text-align: center;
+    border-bottom: 2px solid #1e40af;
+    padding-bottom: 12pt;
+    margin-bottom: 16pt;
+  }
+
+  .print-header h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #1e40af;
+    margin: 0;
+  }
+
+  .print-header p {
+    font-size: 9pt;
+    color: #4b5563;
+    margin: 4pt 0 0;
+  }
+
+  /* Print footer */
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8pt;
+    color: #6b7280;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 6pt;
+  }
+
+  /* Cards become simple bordered boxes */
+  .card, .stat-card, .table-container {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 4px !important;
+    page-break-inside: avoid;
+  }
+
+  /* Tables print cleanly */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  th, td {
+    border: 1px solid #d1d5db;
+    padding: 6pt 8pt;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f3f4f6 !important;
+    font-weight: bold;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Badges print with borders instead of colors */
+  .badge {
+    border: 1px solid currentColor;
+    background: transparent !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Charts — show as-is with colors */
+  svg, .bg-blue-400, .bg-emerald-400, .bg-amber-400, .bg-amber-500,
+  .bg-blue-500, .bg-purple-500, .bg-gray-500, .bg-emerald-500 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Ensure grid layouts don't break */
+  .grid {
+    page-break-inside: avoid;
+  }
+
+  /* Hide dark mode classes */
+  .dark * {
+    color: black !important;
+    background: white !important;
+    border-color: #d1d5db !important;
+  }
+
+  /* Show print-only elements */
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* Hide print-only elements in screen mode */
+.print-header,
+.print-footer,
+.print-only {
+  display: none;
+}
+
 /* Focus ring utility */
 .focus-ring {
   @apply focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:ring-offset-2;

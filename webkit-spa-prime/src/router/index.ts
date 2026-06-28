@@ -63,6 +63,12 @@ const routes = [
     meta: { authType: 'authenticated', label: 'Loans' },
   },
   {
+    path: '/appraisals',
+    name: 'appraisals',
+    component: () => import('@/views/AppraisalQueuePage.vue'),
+    meta: { authType: 'authenticated', label: 'Appraisals' },
+  },
+  {
     path: '/loans/new',
     name: 'loan-new',
     component: () => import('@/views/LoanCreatePage.vue'),
@@ -160,10 +166,22 @@ const routes = [
     meta: { authType: 'authenticated', label: 'My Loans' },
   },
   {
+    path: '/portal/book-appointment',
+    name: 'portal-book-appointment',
+    component: () => import('@/views/customer-portal/BookAppointmentPage.vue'),
+    meta: { authType: 'authenticated', label: 'Book Appointment' },
+  },
+  {
     path: '/credit-scoring',
     name: 'credit-scoring',
     component: () => import('@/views/CreditScoringPage.vue'),
-    meta: { authType: 'authenticated', roles: ['BRANCH_MANAGER', 'COMPLIANCE_OFFICER'], label: 'Credit Scoring' },
+    meta: { authType: 'authenticated', roles: ['OWNER', 'BRANCH_MANAGER', 'COMPLIANCE_OFFICER'], label: 'Credit Scoring' },
+  },
+  {
+    path: '/analytics',
+    name: 'analytics',
+    component: () => import('@/views/AnalyticsPage.vue'),
+    meta: { authType: 'authenticated', roles: ['OWNER', 'BRANCH_MANAGER'], label: 'Analytics' },
   },
   {
     path: '/bulk-operations',
