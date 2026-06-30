@@ -32,6 +32,7 @@ const appraisal = ref({
   item_photo_path: 'photo_uploaded.jpg', // Simplified for now
   assay_result: '',
   appraised_value: 0,
+  damage_remarks: '',
 })
 
 // Step 2: Loan Terms
@@ -174,6 +175,53 @@ async function handleSubmit() {
           <div>
             <label class="mb-1 block text-sm font-medium">Weight (grams)</label>
             <input v-model.number="appraisal.item_weight_grams" type="number" step="0.001" data-testid="loan-item-weight" class="w-full rounded-md border px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+          </div>
+        </div>
+
+        <!-- Brand / Model / Serial / Condition -->
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="input-label">Brand (if applicable)</label>
+            <input v-model="appraisal.item_brand" class="input" placeholder="e.g., Samsung, Rolex, Louis Vuitton, N/A" />
+          </div>
+          <div>
+            <label class="input-label">Model</label>
+            <input v-model="appraisal.item_model" class="input" placeholder="e.g., Galaxy S24, Submariner" />
+          </div>
+          <div>
+            <label class="input-label">Serial / IMEI Number</label>
+            <input v-model="appraisal.item_serial_number" class="input" placeholder="If applicable" />
+          </div>
+          <div>
+            <label class="input-label">Condition *</label>
+            <select v-model="appraisal.item_condition" class="select">
+              <option value="" disabled>Select condition</option>
+              <option v-for="c in ITEM_CONDITIONS" :key="c.value" :value="c.value">{{ c.label }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Damage Remarks -->
+        <div class="mt-4">
+          <label class="input-label">Damage / Dents / Remarks</label>
+          <textarea v-model="appraisal.damage_remarks" class="input" rows="2" placeholder="Scratches, dents, missing parts, discoloration. Leave blank if none."></textarea>
+        </div>
+
+        <!-- Supporting Documents -->
+        <div class="mt-4">
+          <label class="input-label">Supporting Documents</label>
+          <input type="file" multiple accept="image/*,.pdf" class="input text-sm" />
+          <p class="mt-1 text-[10px] text-gray-400">Purchase receipts, warranty cards, certificates, appraisal reports (optional but helps valuation)</p>
+        </div>
+
+        <!-- Customer Info from Account (if selected) -->
+        <div v-if="customerId" class="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 p-4">
+          <h4 class="text-xs font-semibold text-blue-700 dark:text-blue-400 mb-2">Customer Registration Info (from account)</h4>
+          <div class="grid grid-cols-2 gap-1 text-xs text-gray-600 dark:text-gray-400">
+            <div>Name: <strong>{{ availableCustomers.find(c => c.customer_id === customerId)?.full_name || '—' }}</strong></div>
+            <div>Contact: <strong>{{ availableCustomers.find(c => c.customer_id === customerId)?.contact_number || '—' }}</strong></div>
+            <div>KYC: <strong class="text-emerald-600">Verified</strong></div>
+            <div>Sanctions: <strong class="text-emerald-600">Clear</strong></div>
           </div>
         </div>
 

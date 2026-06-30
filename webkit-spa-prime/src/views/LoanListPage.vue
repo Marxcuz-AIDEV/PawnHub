@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLoanStore } from '@/stores/loan.store'
+import { anonymizeName } from '@/utils/anonymize'
 
 const router = useRouter()
 const loanStore = useLoanStore()
@@ -97,7 +98,7 @@ function getStatusColor(status: string): string {
             class="border-b hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-700"
           >
             <td class="px-4 py-3 font-mono font-medium">{{ loan.ticket_number }}</td>
-            <td class="px-4 py-3">{{ loan.customer?.full_name ?? '—' }}</td>
+            <td class="px-4 py-3">{{ anonymizeName(loan.customer?.full_name ?? '—') }}</td>
             <td class="px-4 py-3">₱{{ Number(loan.principal_amount).toLocaleString() }}</td>
             <td class="px-4 py-3 max-w-[200px] truncate">{{ loan.item_description }}</td>
             <td class="px-4 py-3">

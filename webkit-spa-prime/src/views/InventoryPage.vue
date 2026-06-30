@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { mockInventory } from '@/mock/data'
+import { anonymizeName } from '@/utils/anonymize'
 
 const statusFilter = ref('')
 const searchQuery = ref('')
@@ -90,7 +91,7 @@ function getStatusColor(status: string): string {
           >
             <td class="px-4 py-3 font-mono">{{ item.ticket_number }}</td>
             <td class="px-4 py-3 max-w-[200px] truncate">{{ item.item_description }}</td>
-            <td class="px-4 py-3">{{ item.customer_name }}</td>
+            <td class="px-4 py-3">{{ anonymizeName(item.customer_name) }}</td>
             <td class="px-4 py-3 font-mono text-xs">{{ item.storage_location }}</td>
             <td class="px-4 py-3">{{ item.intake_condition }}</td>
             <td class="px-4 py-3">{{ item.intake_date }}</td>

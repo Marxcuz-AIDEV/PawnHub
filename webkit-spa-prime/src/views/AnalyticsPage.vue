@@ -82,7 +82,7 @@ const topCustomers = [
 
     <!-- Print Header (only visible when printing) -->
     <div class="print-header">
-      <h1>PawnHub — Analytics Report</h1>
+      <h1>Pawnshop — Analytics Report</h1>
       <p>{{ isOwner && selectedBranch === 'ALL' ? 'All Branches' : 'Branch: Main Branch - Manila' }} | Period: {{ period }} | Generated: {{ new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' }) }}</p>
     </div>
 
@@ -277,7 +277,7 @@ const topCustomers = [
 
     <!-- Print Footer (only visible when printing) -->
     <div class="print-footer">
-      <p>PawnHub — Confidential | Generated {{ new Date().toLocaleDateString('en-PH') }} | Page <span class="print-page-number"></span></p>
+      <p>Pawnshop — Confidential | Generated {{ new Date().toLocaleDateString('en-PH') }} | Page <span class="print-page-number"></span></p>
     </div>
   </div>
 </template>

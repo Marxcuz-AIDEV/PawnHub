@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCustomerStore } from '@/stores/customer.store'
 import { mockCustomers } from '@/mock/data'
+import { anonymizeName, anonymizeContact } from '@/utils/anonymize'
 
 const router = useRouter()
 const customerStore = useCustomerStore()
@@ -99,9 +100,9 @@ function getSanctionsBadgeClass(status: string): string {
               class="cursor-pointer px-4 py-3 hover:bg-blue-50 dark:hover:bg-gray-700 border-b last:border-b-0"
               @mousedown.prevent="selectSuggestion(suggestion)"
             >
-              <div class="font-medium text-gray-800 dark:text-white">{{ suggestion.full_name }}</div>
+              <div class="font-medium text-gray-800 dark:text-white">{{ anonymizeName(suggestion.full_name) }}</div>
               <div class="flex gap-3 text-xs text-gray-500">
-                <span>{{ suggestion.contact_number }}</span>
+                <span>{{ anonymizeContact(suggestion.contact_number) }}</span>
                 <span :class="suggestion.kyc_verified ? 'text-green-600' : 'text-red-500'">
                   {{ suggestion.kyc_verified ? '✓ KYC' : '✗ KYC' }}
                 </span>
@@ -141,10 +142,10 @@ function getSanctionsBadgeClass(status: string): string {
             class="border-b hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-700"
           >
             <td class="px-4 py-3 font-medium text-gray-800 dark:text-white">
-              {{ customer.full_name }}
+              {{ anonymizeName(customer.full_name) }}
             </td>
             <td class="px-4 py-3 text-gray-600 dark:text-gray-300">
-              {{ customer.contact_number }}
+              {{ anonymizeContact(customer.contact_number) }}
             </td>
             <td class="px-4 py-3">
               <span

@@ -134,6 +134,24 @@ function goToPayment() {
           ✅ Item Insured (MORNBFI)
         </div>
       </div>
+
+      <!-- Release Tags -->
+      <div class="mt-4 card !p-4 bg-gray-50 dark:bg-gray-800">
+        <div class="flex items-center gap-6 text-xs text-gray-600 dark:text-gray-400">
+          <div class="flex items-center gap-2">
+            <i class="pi pi-user text-blue-500 text-[10px]"></i>
+            <span><strong>Released by:</strong> Maria Demo (Teller)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="pi pi-check-circle text-emerald-500 text-[10px]"></i>
+            <span><strong>Approved by:</strong> Elena Demo (Branch Manager)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="pi pi-calendar text-gray-400 text-[10px]"></i>
+            <span>{{ loan.loan_date }}</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>

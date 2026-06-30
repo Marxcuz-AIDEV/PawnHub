@@ -3,6 +3,8 @@ import { ref } from 'vue'
 
 const successMsg = ref('')
 const activeTab = ref<'personal' | 'bank' | 'preferences'>('personal')
+const hasEdited = ref(false) // Track if profile was already edited once
+const editLocked = ref(false) // Once saved, no more edits
 
 // Pre-filled dummy data — locked fields (cannot edit) vs editable
 const profile = ref({
@@ -46,13 +48,19 @@ const bankOptions = [
 ]
 
 function saveProfile() {
-  successMsg.value = 'Profile updated successfully'
-  setTimeout(() => { successMsg.value = '' }, 3000)
+  if (editLocked.value) return
+  hasEdited.value = true
+  editLocked.value = true
+  successMsg.value = 'Profile updated successfully. Further changes require branch visit.'
+  setTimeout(() => { successMsg.value = '' }, 5000)
 }
 
 function saveBankDetails() {
-  successMsg.value = 'Bank details updated successfully'
-  setTimeout(() => { successMsg.value = '' }, 3000)
+  if (editLocked.value) return
+  hasEdited.value = true
+  editLocked.value = true
+  successMsg.value = 'Bank details updated successfully. Further changes require branch visit.'
+  setTimeout(() => { successMsg.value = '' }, 5000)
 }
 
 function savePreferences() {
@@ -162,7 +170,11 @@ function savePreferences() {
       </div>
 
       <div class="mt-6">
-        <button class="btn-primary" @click="saveProfile">Save Changes</button>
+        <button v-if="!editLocked" class="btn-primary" @click="saveProfile">Save Changes</button>
+        <div v-else class="flex items-center gap-2 text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 rounded-lg px-4 py-3">
+          <i class="pi pi-lock text-[10px]"></i>
+          Profile already updated once. To make further changes, please visit your branch with a valid ID.
+        </div>
       </div>
     </div>
 
@@ -170,6 +182,11 @@ function savePreferences() {
     <div v-if="activeTab === 'bank'" class="card max-w-2xl p-8 animate-fade-in">
       <h2 class="mb-1 text-base font-semibold text-gray-900 dark:text-white">Bank Account & Disbursement</h2>
       <p class="mb-6 text-xs text-gray-500">How you'd like to receive pawn loan proceeds</p>
+
+      <div v-if="editLocked" class="mb-4 flex items-center gap-2 text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 rounded-lg px-4 py-3">
+        <i class="pi pi-lock text-[10px]"></i>
+        Editing locked. You've already made one update. Visit your branch for further changes.
+      </div>
 
       <!-- Disbursement Preference -->
       <div class="mb-6">
@@ -230,7 +247,7 @@ function savePreferences() {
       </div>
 
       <div class="mt-6">
-        <button class="btn-primary" @click="saveBankDetails">Save Bank Details</button>
+        <button v-if="!editLocked" class="btn-primary" @click="saveBankDetails">Save Bank Details</button>
       </div>
     </div>
 

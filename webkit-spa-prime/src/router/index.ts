@@ -184,6 +184,24 @@ const routes = [
     meta: { authType: 'authenticated', roles: ['OWNER', 'BRANCH_MANAGER'], label: 'Analytics' },
   },
   {
+    path: '/end-of-day',
+    name: 'end-of-day',
+    component: () => import('@/views/EndOfDayReportPage.vue'),
+    meta: { authType: 'authenticated', roles: ['OWNER', 'BRANCH_MANAGER'], label: 'End of Day' },
+  },
+  {
+    path: '/demand-letters',
+    name: 'demand-letters',
+    component: () => import('@/views/DemandLettersPage.vue'),
+    meta: { authType: 'authenticated', roles: ['OWNER', 'BRANCH_MANAGER'], label: 'Demand Letters' },
+  },
+  {
+    path: '/blacklist',
+    name: 'blacklist',
+    component: () => import('@/views/BlacklistPage.vue'),
+    meta: { authType: 'authenticated', roles: ['OWNER', 'BRANCH_MANAGER', 'COMPLIANCE_OFFICER'], label: 'Blacklist' },
+  },
+  {
     path: '/bulk-operations',
     name: 'bulk-operations',
     component: () => import('@/views/BulkOperationsPage.vue'),

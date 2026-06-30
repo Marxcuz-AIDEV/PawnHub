@@ -19,22 +19,42 @@ const purposes = [
   { value: 'DOCUMENT', label: 'Request documents', icon: '📄' },
 ]
 
-const timeSlots = [
-  { time: '9:00 AM', available: true },
-  { time: '9:30 AM', available: true },
-  { time: '10:00 AM', available: false },
-  { time: '10:30 AM', available: true },
-  { time: '11:00 AM', available: true },
-  { time: '11:30 AM', available: true },
-  { time: '1:00 PM', available: true },
-  { time: '1:30 PM', available: false },
-  { time: '2:00 PM', available: true },
-  { time: '2:30 PM', available: true },
-  { time: '3:00 PM', available: true },
-  { time: '3:30 PM', available: false },
-  { time: '4:00 PM', available: true },
-  { time: '4:30 PM', available: true },
-]
+// Generate time slots based on selected branch operating hours
+const timeSlots = computed(() => {
+  const branch = mockBranches.find((b) => b.branch_id === selectedBranch.value)
+  if (!branch) return []
+
+  const { open, close, lunch_start, lunch_end } = branch.operating_hours
+  const slots: { time: string; available: boolean }[] = []
+
+  let [h, m] = open.split(':').map(Number)
+  const [closeH, closeM] = close.split(':').map(Number)
+  const [lunchSH] = lunch_start.split(':').map(Number)
+  const [lunchEH] = lunch_end.split(':').map(Number)
+
+  while (h < closeH || (h === closeH && m < closeM)) {
+    // Skip last 30 min (no new appointments near closing)
+    if (h === closeH - 1 && m >= 30 && closeM === 0) break
+    if (h >= closeH) break
+
+    const isLunch = h >= lunchSH && h < lunchEH
+    const ampm = h >= 12 ? 'PM' : 'AM'
+    const displayH = h > 12 ? h - 12 : h === 0 ? 12 : h
+    const timeStr = `${displayH}:${String(m).padStart(2, '0')} ${ampm}`
+
+    // Randomly mark some as unavailable for demo
+    const pseudoBooked = (h * 60 + m) % 7 === 0
+
+    slots.push({ time: timeStr, available: !isLunch && !pseudoBooked })
+
+    m += 30
+    if (m >= 60) { m = 0; h++ }
+  }
+
+  return slots
+})
+
+const selectedBranchData = computed(() => mockBranches.find((b) => b.branch_id === selectedBranch.value))
 
 // Calendar generation
 const calendarDays = computed(() => {
@@ -45,25 +65,29 @@ const calendarDays = computed(() => {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
-  const days: { date: number; disabled: boolean; isToday: boolean; dateStr: string }[] = []
+  const branch = mockBranches.find((b) => b.branch_id === selectedBranch.value)
+  const operatingDays = branch?.operating_days || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
-  // Empty slots for days before first day of month
+  const days: { date: number; disabled: boolean; isToday: boolean; dateStr: string; closedDay: boolean }[] = []
+
   for (let i = 0; i < firstDay; i++) {
-    days.push({ date: 0, disabled: true, isToday: false, dateStr: '' })
+    days.push({ date: 0, disabled: true, isToday: false, dateStr: '', closedDay: false })
   }
 
   for (let d = 1; d <= daysInMonth; d++) {
     const dateObj = new Date(year, month, d)
     const dayOfWeek = dateObj.getDay()
     const isPast = dateObj < today
-    const isSunday = dayOfWeek === 0
+    const isClosed = !operatingDays.includes(dayNames[dayOfWeek])
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 
     days.push({
       date: d,
-      disabled: isPast || isSunday,
+      disabled: isPast || isClosed,
       isToday: dateObj.getTime() === today.getTime(),
       dateStr,
+      closedDay: isClosed,
     })
   }
 
@@ -174,7 +198,14 @@ const isFormValid = computed(() => selectedBranch.value && selectedDate.value &&
             </button>
           </div>
 
-          <p class="mt-3 text-[10px] text-gray-400">Sundays closed. Past dates unavailable. Blue ring = today.</p>
+          <p class="mt-3 text-[10px] text-gray-400">
+            <span v-if="selectedBranchData">
+              Hours: {{ selectedBranchData.operating_hours.open }} – {{ selectedBranchData.operating_hours.close }} |
+              Lunch: {{ selectedBranchData.operating_hours.lunch_start }} – {{ selectedBranchData.operating_hours.lunch_end }} |
+              Open: {{ selectedBranchData.operating_days.join(', ') }}
+            </span>
+            <span v-else>Select a branch to see available days.</span>
+          </p>
         </div>
 
         <!-- Time Slots -->
